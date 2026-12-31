@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قَطْع الشارع</title>
+<meta name="description" content="اعبر الشارع وقف أمام الإجابة الصحيحة: أسئلة قصيرة في ختام الدرس.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2323282e'/%3E%3Cpath d='M2 3h12v2H2zm0 4h12v2H2zm0 4h12v2H2z' fill='%23ebebe3'/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;color:#ebebe3;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;pointer-events:none;transition:opacity .7s}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,13,16,.8);z-index:50;transition:opacity .4s}
+#load b{font-size:clamp(30px,6vh,64px);font-weight:700}
+#what{font-size:clamp(16px,2.2vh,24px);color:#b9bdc0;max-width:min(86vw,820px);text-align:center;line-height:1.8;white-space:pre-line}
+#load button{font:inherit;font-size:clamp(16px,2.2vh,24px);border:0;border-radius:4px;padding:10px 26px;margin:12px 7px 0;background:#ffbc31;color:#1c1408;cursor:pointer}#load button+button{background:#23282e;color:#ebebe3}
+#load button:focus-visible{outline:2px solid #ebebe3;outline-offset:2px}
+</style>
+<link rel="preload" href="d/game.2a85d04fb0.js" as="script">
+<link rel="preload" href="d/texts.20b93c6a10.bin" as="fetch" crossorigin>
+</head>
+<body>
+<canvas id="view" tabindex="-1"></canvas>
+<img id="still" src="d/street.9e2a183de4.avif" alt="" fetchpriority="high">
+<div id="load"><b>قَطْع الشارع</b><div id="what">جارٍ فتح اللعبة…</div></div>
+<noscript><style>#load{display:none}</style><p style="text-align:center;margin-top:40vh">تحتاج اللعبة إلى تفعيل JavaScript في المتصفح.</p></noscript>
+<script>
+// Said in words that every browser understands, also those that cannot read the game itself.
+(function () {
+  var what = document.getElementById('what'), old = 'هذا المتصفح قديم ولا يستطيع تشغيل اللعبة.\nافتح الرابط في أحدث إصدار من Chrome أو Edge أو Safari أو Firefox.';
+  window.onerror = function () { if (!window.SC) what.textContent = old; };
+  if (location.protocol === 'file:') { window.SCSTOP = true; what.textContent = 'اللعبة تعمل من رابط، ولا تُفتح من الملف مباشرة.\nللتجربة على هذا الجهاز افتح الملف «جرب اللعبة.cmd» في المجلد نفسه.'; }
+  else if (!window.Promise || !window.fetch || !window.Worker || !window.WebAssembly || !window.DecompressionStream || !window.OffscreenCanvas || !window.AudioWorkletNode || !window.ResizeObserver) { window.SCSTOP = true; what.textContent = old; }
+})();
+</script>
+<script>window.SCFILES={"around.bin":["d/around.0cbd7cb3c8.bin",465516],"car_Bugatti_Tourbillon.bin":["d/car_Bugatti_Tourbillon.068c232e32.bin",1153711],"car_Bugatti_Tourbillon_fine.bin":["d/car_Bugatti_Tourbillon_fine.19353e147c.bin",160721],"car_Corolla_Levin.bin":["d/car_Corolla_Levin.5cd466e16e.bin",725043],"car_Corolla_Levin_fine.bin":["d/car_Corolla_Levin_fine.5d9a32ce4a.bin",382195],"car_CrownVic_Taxi.bin":["d/car_CrownVic_Taxi.6649cdc160.bin",489336],"car_CrownVic_Taxi_fine.bin":["d/car_CrownVic_Taxi_fine.0591bce8d7.bin",641548],"car_Fuel_Truck.bin":["d/car_Fuel_Truck.55f4bfedf8.bin",522835],"car_Fuel_Truck_fine.bin":["d/car_Fuel_Truck_fine.24ef6e3b98.bin",317639],"car_Hyundai_Staria.bin":["d/car_Hyundai_Staria.8b4ce5555d.bin",688076],"car_Mercedes_Actros.bin":["d/car_Mercedes_Actros.d72d4a1b30.bin",187829],"car_Mercedes_Actros_fine.bin":["d/car_Mercedes_Actros_fine.6294822007.bin",147680],"car_Mercedes_G.bin":["d/car_Mercedes_G.05eb200bad.bin",1024495],"car_Mercedes_G_fine.bin":["d/car_Mercedes_G_fine.90bc80d56d.bin",4122],"car_Mitsubishi_Fuso.bin":["d/car_Mitsubishi_Fuso.baaa8af7df.bin",473960],"car_Mitsubishi_Minicab.bin":["d/car_Mitsubishi_Minicab.aa8eacd9c8.bin",55914],"car_Mitsubishi_Minicab_fine.bin":["d/car_Mitsubishi_Minicab_fine.9e2f5724b8.bin",37497],"car_Mitsubishi_SUV.bin":["d/car_Mitsubishi_SUV.bfe9352274.bin",1916245],"car_Muscle_Car.bin":["d/car_Muscle_Car.8330d7058c.bin",1084817],"car_Muscle_Car_fine.bin":["d/car_Muscle_Car_fine.ab24b8695c.bin",612386],"car_Toyota_Hilux.bin":["d/car_Toyota_Hilux.7c5aca9ac1.bin",1473020],"car_Toyota_Hilux_fine.bin":["d/car_Toyota_Hilux_fine.403715c28c.bin",418369],"car_UAZ_469.bin":["d/car_UAZ_469.b92a4c6fdc.bin",913246],"car_UAZ_469_fine.bin":["d/car_UAZ_469_fine.de5fd9e496.bin",151208],"car_flat.bin":["d/car_flat.c817b0008d.bin",79901],"car_flat_fine.bin":["d/car_flat_fine.170fca9967.bin",366417],"person.bin":["d/person.292de6a783.bin",308022],"pictures.bin":["d/pictures.a106848b04.bin",2852371],"pictures_fine.bin":["d/pictures_fine.406a8774a9.bin",8872383],"places.bin":["d/places.f2715ae580.bin",195719],"sky.bin":["d/sky.98bc6fc6de.bin",118280],"sky_fine.bin":["d/sky_fine.ccf63b314a.bin",463322],"sounds_far.bin":["d/sounds_far.cb1d740b20.bin",6464758],"sounds_player.bin":["d/sounds_player.15be2eefae.bin",3076493],"sounds_street.bin":["d/sounds_street.173b43bbac.bin",2171847],"street.bin":["d/street.433afa83ac.bin",1467653],"texts.bin":["d/texts.20b93c6a10.bin",255350]}</script>
+<script src="d/game.2a85d04fb0.js"></script>
+</body>
+</html>

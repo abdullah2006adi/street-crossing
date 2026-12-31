@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أسئلة الدرس – قَطْع الشارع</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d1f23">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2323282e'/%3E%3Cpath d='M2 3h12v2H2zm0 4h12v2H2zm0 4h12v2H2z' fill='%23ebebe3'/%3E%3C/svg%3E">
+<style>
+:root{--asphalt:#1d1f23;--lane:#2a2d32;--chalk:#f5f5f2;--dim:#a9adb2;--amber:#ffbc30;--ink:#2b2622;--paper:#efeeea;--sign:#164a9f;--right:#0b7f41;--wrong:#ff8c7a;--ui:"sc-ui","sc-latin","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;--sign-face:"sc-street","sc-latin-bold","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--asphalt);color:var(--chalk);font:19px/1.65 var(--ui);font-synthesis:none;-webkit-text-size-adjust:100%}
+body::before{content:"";display:block;height:14px;background:repeating-linear-gradient(-90deg,var(--chalk) 0 54px,#222326 54px 108px)}
+main{max-width:1120px;margin:0 auto;padding:34px 24px 60px}
+h1{font:44px/1.2 var(--sign-face);margin:0 0 8px;font-weight:400}
+.lead{margin:0;color:var(--dim);max-width:62ch}
+button{font:inherit;color:inherit;border:0;border-radius:4px;padding:7px 18px 9px;background:rgba(255,255,255,.09);cursor:pointer}
+button:hover{background:rgba(255,255,255,.18)}button:disabled{opacity:.4;cursor:default;background:rgba(255,255,255,.05)}
+button.main{background:var(--amber);color:#1c1408;font-family:var(--sign-face)}button.main:hover{background:#ffcd62}button.main:disabled{background:var(--amber)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+input,textarea{font:inherit;color:inherit;border:0;background:none;width:100%;margin:0;unicode-bidi:plaintext;text-align:start}
+.far{unicode-bidi:isolate!important;direction:rtl!important}
+input::placeholder,textarea::placeholder{color:currentColor;opacity:.42}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 36px;margin:30px 0 14px;align-items:start}
+.label{display:block;font-size:17px;color:var(--dim);margin-bottom:5px}
+.field{background:rgba(255,255,255,.07);border-radius:4px;padding:8px 14px 10px}
+.levels{display:flex;flex-wrap:wrap;gap:6px}.levels button[aria-pressed=true]{background:var(--amber);color:#1c1408}
+.hint{font-size:17px;color:var(--dim);margin:7px 0 0;min-height:1.65em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 26px;font-size:17px}
+.tools input{flex:1 1 300px;width:auto}
+.told{margin:0 0 24px;padding:11px 18px 13px;background:rgba(255,188,48,.13);border-radius:4px;white-space:pre-line}.told.bad{background:rgba(255,110,90,.16)}
+.q{margin:0 0 40px;padding:0;border:0;min-width:0}
+.q header{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}.q h2{font:27px/1.3 var(--sign-face);margin:0;font-weight:400;flex:1}
+.q header button{font-size:16px;padding:3px 12px 5px}
+.street{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:26px;align-items:stretch}
+.sheet{background:var(--paper);color:var(--ink);padding:20px 22px 14px;box-shadow:0 10px 22px rgba(0,0,0,.4);display:flex;min-height:176px}
+.sheet textarea{resize:none;font-size:25px;line-height:1.55;text-align:center;outline-color:var(--sign);flex:1;align-self:center;overflow:hidden}
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-content:end}
+.signs label{display:block;text-align:center;position:relative;padding-bottom:30px}
+.signs label::after{content:"";position:absolute;inset:auto 12% 0;height:30px;border:solid #8b9096;border-width:0 5px;z-index:0}
+.signs span{display:block;font-size:16px;color:var(--dim);margin-bottom:6px}
+.sign{position:relative;z-index:1;background:var(--sign);border-radius:8px;padding:7px;box-shadow:0 0 0 2px #8b9096;cursor:text}.sign>div{display:flex;align-items:center;height:98px;border:2px solid var(--chalk);border-radius:5px;padding:0 8px}.good .sign{background:var(--right)}
+.sign:focus-within{outline:2px solid var(--amber);outline-offset:4px}.sign textarea{display:block;resize:none;outline:none;text-align:center;font:24px/1.4 var(--sign-face);color:#fff;overflow:hidden}
+.why{display:block;margin-top:16px}.why input{text-align:right;border-bottom:1px solid rgba(255,255,255,.25);border-radius:0;padding:4px 2px 7px}
+.fault{color:var(--wrong);margin:10px 0 0;min-height:0}.fault:empty{display:none}
+#bar{position:sticky;bottom:0;background:#121418;box-shadow:0 -1px 0 rgba(255,255,255,.13);z-index:3}
+#bar>div{max-width:1120px;margin:0 auto;padding:13px 24px calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center}
+#link{direction:ltr;font:16px/1.5 Consolas,"Cascadia Mono",monospace;background:rgba(255,255,255,.07);border-radius:4px;padding:9px 13px;color:var(--dim);text-overflow:ellipsis}
+#state{font-family:var(--sign-face)}#state.bad{color:var(--wrong);font-family:var(--ui)}
+#long{grid-column:1/-1;color:var(--dim);font-size:16px;margin:0}#long:empty{display:none}
+@media (max-width:860px){.street{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}#bar>div{grid-template-columns:1fr 1fr}#state,#link{grid-column:1/-1}}
+@media (max-width:560px){body{font-size:18px}main{padding:24px 16px 40px}h1{font-size:36px}.signs{grid-template-columns:minmax(0,1fr);gap:14px}.signs label{padding-bottom:0}.signs label::after{display:none}.sign>div{height:72px}.sheet{min-height:150px}#bar>div{padding:10px 16px calc(11px + env(safe-area-inset-bottom,0px));gap:9px}}
+</style>
+<link rel="preload" href="d/texts.20b93c6a10.bin" as="fetch" crossorigin>
+</head>
+<body>
+<main>
+  <h1>أسئلة الدرس</h1>
+  <p class="lead">اكتب أسئلتك، ثم انسخ الرابط من أسفل الصفحة وضعه في درسك. الأسئلة محفوظة داخل الرابط نفسه، ويبدأ الطالب اللعب بها مباشرة.</p>
+  <div class="head">
+    <div><label class="label" for="title">عنوان الدرس</label><div class="field"><input id="title" maxlength="60" placeholder="مثال: الكسور الاعتيادية" autocomplete="off"></div></div>
+    <div><span class="label" id="levelName">مستوى السيارات</span><div class="levels" id="levels" role="group" aria-labelledby="levelName"></div><p class="hint" id="levelHint"></p></div>
+  </div>
+  <div class="tools" id="tools"></div>
+  <p class="told" id="told" role="status" hidden></p>
+  <div id="list"></div>
+  <button type="button" id="more">أضف سؤالًا</button>
+  <noscript><p class="told bad">تحتاج الصفحة إلى تفعيل JavaScript في المتصفح.</p></noscript>
+</main>
+<div id="bar"><div>
+  <span id="state" role="status"></span>
+  <input id="link" readonly aria-label="رابط الدرس" tabindex="0">
+  <button type="button" class="main" id="copy">نسخ الرابط</button>
+  <button type="button" id="try">جرّب اللعبة</button>
+  <p id="long"></p>
+</div></div>
+<script>window.SCFILES={"texts.bin":["d/texts.20b93c6a10.bin",255350]}</script>
+<script src="d/teacher.2322716737.js"></script>
+</body>
+</html>
