@@ -15,9 +15,17 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;color:#ebebe3;
 #what{font-size:clamp(16px,2.2vh,24px);color:#b9bdc0;max-width:min(86vw,820px);text-align:center;line-height:1.8;white-space:pre-line}
 #load button{font:inherit;font-size:clamp(16px,2.2vh,24px);border:0;border-radius:4px;padding:10px 26px;margin:12px 7px 0;background:#ffbc31;color:#1c1408;cursor:pointer}#load button+button{background:#23282e;color:#ebebe3}
 #load button:focus-visible{outline:2px solid #ebebe3;outline-offset:2px}
+#turn{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;padding:24px max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));background:#0b0d10;text-align:center;overflow:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.upright #turn{display:flex}
+#turn b{font-size:clamp(26px,8vmin,46px);font-weight:700;line-height:1.5}#turn p{margin:0;font-size:clamp(16px,4.4vmin,24px);line-height:1.8;color:#b9bdc0;max-width:560px}#turnhelp{opacity:.75}
+#turn button{font:inherit;font-size:clamp(18px,4.8vmin,26px);font-weight:700;border:0;border-radius:6px;padding:12px 30px;margin:8px 0;background:#ffbc31;color:#1c1408}#turn [hidden]{display:none}
+#turn .ph{position:relative;flex:none;width:clamp(58px,17vmin,96px);aspect-ratio:1/1.9;margin:clamp(10px,6vmin,34px) 0;border:5px solid #ffbc31;border-radius:14px;box-sizing:border-box;animation:turn 2.8s ease-in-out infinite}#turn .ph::after{content:"";position:absolute;left:34%;right:34%;bottom:6px;height:4px;border-radius:2px;background:#ffbc31}
+.sideways #turn .ph,.sideways #turnkey,.sideways #turnhelp{display:none}
+@keyframes turn{0%,18%{transform:rotate(0)}52%,86%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#turn .ph{animation:none;transform:rotate(-90deg)}}
 </style>
 <script>if('onbeforeinstallprompt' in window){var l=document.createElement('link');l.rel='manifest';l.href='app.webmanifest';document.head.appendChild(l)}</script>
-<link rel="preload" href="d/game.60f5b51820.js" as="script">
+<link rel="preload" href="d/game.8967976774.js" as="script">
 <link rel="icon" type="image/png" sizes="48x48" href="d/icon_tab.105f66027c.png">
 <link rel="icon" type="image/png" sizes="192x192" href="d/icon_home.b4d266228a.png">
 <link rel="apple-touch-icon" sizes="180x180" href="d/icon_apple.e0bdd7b946.png">
@@ -27,6 +35,13 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;color:#ebebe3;
 <canvas id="view" tabindex="-1"></canvas>
 <img id="still" src="d/street.9e2a183de4.avif" alt="" fetchpriority="high">
 <div id="load"><b>قَطْع الشارع</b><div id="what">جارٍ فتح اللعبة…</div></div>
+<div id="turn" role="alertdialog" aria-labelledby="turnwhat">
+<i class="ph"></i>
+<b id="turnwhat">أدِر الجوال بالعرض</b>
+<p id="turnwhy">اللعبة تعمل بالعرض فقط، وتفتح تلقائيًا عند التدوير.</p>
+<button type="button" id="turnkey" hidden>اقلب الشاشة بالعرض</button>
+<p id="turnhelp"></p>
+</div>
 <noscript><style>#load{display:none}</style><p style="text-align:center;margin-top:40vh">تحتاج اللعبة إلى تفعيل JavaScript في المتصفح.</p></noscript>
 <script>
 // Said in words that every browser understands, also those that cannot read the game itself.
@@ -37,7 +52,32 @@ html,body{margin:0;height:100%;background:#0b0d10;overflow:hidden;color:#ebebe3;
   else if (!window.Promise || !window.fetch || !window.Worker || !window.WebAssembly || !window.DecompressionStream || !window.OffscreenCanvas || !window.AudioWorkletNode || !window.ResizeObserver) { window.SCSTOP = true; what.textContent = old; }
 })();
 </script>
+<script>
+// Phones and tablets: the game exists only lying on its side. Held upright, this request covers everything, from the first moment on; <html class="upright"> and the event "upright" tell the game about it.
+(function () {
+  var ua = navigator.userAgent, root = document.documentElement, by = function (id) { return document.getElementById(id); }, many = navigator.maxTouchPoints || 0, is = function (q) { return !!window.matchMedia && matchMedia(q).matches; };
+  /* Held in the hand and steered with the fingers. An iPad calls itself a Mac. */
+  var hand = window.SCHAND = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || /Macintosh/.test(ua) && many > 1 || many > 0 && is('(pointer: coarse)') && !is('(any-pointer: fine)');
+  if (!hand || window.SCSTOP) return;
+  var apple = /iPhone|iPad|iPod|Macintosh/.test(ua), it = Math.min(screen.width, screen.height) < 600 ? 'الجوال' : 'الجهاز', key = by('turnkey'), help = by('turnhelp'), o = screen.orientation, was = false;
+  function lying() { if (o && o.type) return o.type.indexOf('landscape') === 0; if (typeof window.orientation === 'number') return window.orientation % 180 !== 0; return screen.width > screen.height; }
+  function look() {
+    // A tall frame inside another page stays tall however the device is turned: there the game opens as soon as the device lies on its side.
+    var tall = innerHeight > innerWidth, side = lying(), up = tall && !(side && window.parent !== window);
+    by('turnwhat').textContent = side ? 'وسّع نافذة اللعبة' : 'أدِر ' + it + ' بالعرض'; by('turnwhy').textContent = side ? 'اللعبة تعمل بالعرض فقط. اجعل عرض النافذة أكبر من طولها.' : 'اللعبة تعمل بالعرض فقط، وتفتح تلقائيًا عند التدوير.'; root.classList.toggle('sideways', side);
+    if (up === was) return; was = up; root.classList.toggle('upright', up); window.dispatchEvent(new Event('upright'));
+  }
+  help.textContent = 'لم تنقلب الشاشة؟ أوقف قفل التدوير من ' + (apple ? 'مركز التحكم.' : 'إعدادات ' + it + ' السريعة.');
+  // Android turns the picture by itself when a page that fills the screen asks for it, also while the rotation is locked.
+  if (/Android/i.test(ua) && document.fullscreenEnabled && o && o.lock) {
+    key.hidden = false; help.hidden = true;
+    key.onclick = function () { root.requestFullscreen({ navigationUI: 'hide' }).then(function () { return o.lock('landscape'); }).then(look, function () { if (document.fullscreenElement) document.exitFullscreen(); key.hidden = true; help.hidden = false; }); };
+  }
+  function soon() { look(); setTimeout(look, 120); setTimeout(look, 600); }                 // iPhones tell the new size a moment after the turn
+  addEventListener('resize', look); addEventListener('orientationchange', soon); addEventListener('pageshow', look); if (o && o.addEventListener) o.addEventListener('change', soon); look();
+})();
+</script>
 <script>window.SCFILES={"around.bin":["d/around.0cbd7cb3c8.bin",465516],"car_Bugatti_Tourbillon.bin":["d/car_Bugatti_Tourbillon.068c232e32.bin",1153711],"car_Bugatti_Tourbillon_fine.bin":["d/car_Bugatti_Tourbillon_fine.19353e147c.bin",160721],"car_Corolla_Levin.bin":["d/car_Corolla_Levin.5cd466e16e.bin",725043],"car_Corolla_Levin_fine.bin":["d/car_Corolla_Levin_fine.5d9a32ce4a.bin",382195],"car_CrownVic_Taxi.bin":["d/car_CrownVic_Taxi.6649cdc160.bin",489336],"car_CrownVic_Taxi_fine.bin":["d/car_CrownVic_Taxi_fine.0591bce8d7.bin",641548],"car_Fuel_Truck.bin":["d/car_Fuel_Truck.55f4bfedf8.bin",522835],"car_Fuel_Truck_fine.bin":["d/car_Fuel_Truck_fine.24ef6e3b98.bin",317639],"car_Hyundai_Staria.bin":["d/car_Hyundai_Staria.8b4ce5555d.bin",688076],"car_Mercedes_Actros.bin":["d/car_Mercedes_Actros.d72d4a1b30.bin",187829],"car_Mercedes_Actros_fine.bin":["d/car_Mercedes_Actros_fine.6294822007.bin",147680],"car_Mercedes_G.bin":["d/car_Mercedes_G.05eb200bad.bin",1024495],"car_Mercedes_G_fine.bin":["d/car_Mercedes_G_fine.90bc80d56d.bin",4122],"car_Mitsubishi_Fuso.bin":["d/car_Mitsubishi_Fuso.baaa8af7df.bin",473960],"car_Mitsubishi_Minicab.bin":["d/car_Mitsubishi_Minicab.aa8eacd9c8.bin",55914],"car_Mitsubishi_Minicab_fine.bin":["d/car_Mitsubishi_Minicab_fine.9e2f5724b8.bin",37497],"car_Mitsubishi_SUV.bin":["d/car_Mitsubishi_SUV.bfe9352274.bin",1916245],"car_Muscle_Car.bin":["d/car_Muscle_Car.8330d7058c.bin",1084817],"car_Muscle_Car_fine.bin":["d/car_Muscle_Car_fine.ab24b8695c.bin",612386],"car_Toyota_Hilux.bin":["d/car_Toyota_Hilux.7c5aca9ac1.bin",1473020],"car_Toyota_Hilux_fine.bin":["d/car_Toyota_Hilux_fine.403715c28c.bin",418369],"car_UAZ_469.bin":["d/car_UAZ_469.b92a4c6fdc.bin",913246],"car_UAZ_469_fine.bin":["d/car_UAZ_469_fine.de5fd9e496.bin",151208],"car_flat.bin":["d/car_flat.c817b0008d.bin",79901],"car_flat_fine.bin":["d/car_flat_fine.170fca9967.bin",366417],"person.bin":["d/person.292de6a783.bin",308022],"pictures.bin":["d/pictures.a106848b04.bin",2852371],"pictures_fine.bin":["d/pictures_fine.406a8774a9.bin",8872383],"places.bin":["d/places.f2715ae580.bin",195719],"sky.bin":["d/sky.98bc6fc6de.bin",118280],"sky_fine.bin":["d/sky_fine.ccf63b314a.bin",463322],"sounds_far.bin":["d/sounds_far.cb1d740b20.bin",6464758],"sounds_player.bin":["d/sounds_player.15be2eefae.bin",3076493],"sounds_street.bin":["d/sounds_street.173b43bbac.bin",2171847],"street.bin":["d/street.433afa83ac.bin",1467653],"texts.bin":["d/texts.20b93c6a10.bin",255350]}</script>
-<script src="d/game.60f5b51820.js"></script>
+<script src="d/game.8967976774.js"></script>
 </body>
 </html>
